@@ -31,10 +31,11 @@ def extract_transcript(link: str) -> str:
         return ""
 
 # --- SECTION 2: SINGLE-CALL GEMINI PORTFOLIO AGENT ---
+# --- SECTION 2: SINGLE-CALL GEMINI PORTFOLIO AGENT ---
 def generate_web_portfolio(transcript_text: str) -> str:
-    """Sends the transcript to Gemini in a single call to generate code with matching string split markers."""
+    """Sends the transcript to Gemini directly using a single combined prompt string."""
     
-    system_prompt = """You are a Senior Frontend Web Developer and Professional Tech Article Writer.
+    full_prompt = f"""You are a Senior Frontend Web Developer and Professional Tech Article Writer.
 Your task is to analyze the provided YouTube transcript and build a production-ready single-page article portfolio website for it in the style of Medium and Dev.to.
 
 You MUST format your entire output structure EXACTLY like the template below so my Python string-splitting backend can parse it. Do not wrap the sections in markdown code blocks like ```html. Write the markers verbatim:
@@ -48,7 +49,7 @@ You MUST format your entire output structure EXACTLY like the template below so 
     <title>Video Article Portfolio</title>
 </head>
 <body>
-    </body>
+</body>
 </html>
 --html--
 
@@ -59,19 +60,14 @@ You MUST format your entire output structure EXACTLY like the template below so 
 --js--
 console.log('Portfolio webpage successfully initialized.');
 --js--
-"""
 
-    human_prompt = f"""Create a beautiful responsive article webpage featuring a light/dark toggle and clean cards based on this transcript text:\n\n{transcript_text}"""
-    
-    prompt_template = ChatPromptTemplate.from_messages([
-        ("system", system_prompt),
-        ("user", human_prompt)
-    ])
-    
-    chain = prompt_template | llm | StrOutputParser()
-    return chain.invoke({"transcript_text": transcript_text})
+Create a beautiful responsive article webpage featuring a light/dark toggle and clean cards based on this transcript text:
 
+{transcript_text}"""
 
+    # Direct model invocation bypassing LangChain parsing pipelines entirely
+    response = llm.invoke(full_prompt)
+    return response.content
 # --- SECTION 3: STREAMLIT FRONTEND WEB APPLICATION ---
 st.set_page_config(page_title="AI Video Portfolio Generator", page_icon="🚀", layout="wide")
 
