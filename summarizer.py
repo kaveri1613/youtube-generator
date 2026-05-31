@@ -15,7 +15,8 @@ if not os.getenv('GEMINI_API_KEY'):
     st.error("⚠️ GEMINI_API_KEY not found in your .env file! Please check your configuration.")
 
 # Initialize the Gemini Model
-llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash')
+# Initialize the Gemini Model
+llm = ChatGoogleGenerativeAI(model='gemini-2.5-flash', google_api_key=st.secrets["GEMINI_API_KEY"])
 
 # --- SECTION 1: YOUTUBE TRANSCRIPT EXTRACTION ---
 def extract_transcript(link: str) -> str:
