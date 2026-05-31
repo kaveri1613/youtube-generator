@@ -1,0 +1,6 @@
+.env
+__pycache__/
+website.zip
+index.html
+style.css
+script.js
