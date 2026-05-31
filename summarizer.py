@@ -69,7 +69,8 @@ console.log('Portfolio webpage successfully initialized.');
     ])
     
     chain = prompt_template | llm | StrOutputParser()
-    return chain.invoke({})
+    return chain.invoke({"transcript_text": transcript_text})
+
 
 # --- SECTION 3: STREAMLIT FRONTEND WEB APPLICATION ---
 st.set_page_config(page_title="AI Video Portfolio Generator", page_icon="🚀", layout="wide")
